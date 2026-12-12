@@ -1,17 +1,37 @@
 # Ex.No:4(B)  IMPLEMENT SOLID PRINCIPLES IN JAVA PROGRAM 
 
 ## QUESTION:
+In a gaming lounge, there is only one master console power switch that controls all gaming consoles. Whenever a player turns on any console, it internally triggers the master power. The master switch must ensure only one instance is ever created, regardless of how many times it's accessed, to prevent power fluctuations.
+
+Every time a player accesses the master switch, it logs an access count. Since the switch is Singleton, the count should increment globally and reflect shared state.
+
+Input Format:
+
+n [Player1] [Player2] ... First line: Integer n – number of players turning on consoles
+
+Next n lines: Each line contains the player's name.
+
+Output Format: For each player, print:
+
+[PlayerName] accessed Master Power Switch. Total accesses so far: [count]
+<img width="699" height="290" alt="image" src="https://github.com/user-attachments/assets/ca534bc2-a226-4b4e-ac9e-df492b81bcf2" />
+
 
 
 ## AIM:
+To implement a Singleton master power switch that logs shared access counts whenever players turn on their consoles.
 
 
 ## ALGORITHM :
 1.	Start the program.
 2.	Import the necessary package 'java.util'
-3.	
-
-
+3.	Read an integer n representing the number of players.
+4. For each of the n players:
+a. Read the player’s name.
+b. Access the singleton instance of MasterPowerSwitch using getInstance().
+c. Call logAccess() on the instance to increment and retrieve the total access count.
+d. Print the message: [PlayerName] accessed Master Power Switch. Total accesses so far: [count].
+5. End the program.
 
 
 
@@ -19,21 +39,53 @@
  ```
 /*
 Program to implement a SOLID Principles in Java Program
-Developed by: 
-RegisterNumber:  
+Developed by: Lakshiya Rajkumar
+RegisterNumber:  212225240076
 */
 ```
 
 ## SOURCE CODE:
+```java
+import java.util.*;
 
+class MasterPowerSwitch {
+    private static MasterPowerSwitch instance;
+    private int accessCount = 0;
 
+    private MasterPowerSwitch() {}
 
+    public static MasterPowerSwitch getInstance() {
+        if (instance == null) {
+            instance = new MasterPowerSwitch();
+        }
+        return instance;
+    }
 
+    public int logAccess() {
+        accessCount++;
+        return accessCount;
+    }
+}
 
+public class prog {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        sc.nextLine();
 
-
+        for (int i = 0; i < n; i++) {
+            String player = sc.nextLine();
+            MasterPowerSwitch power = MasterPowerSwitch.getInstance();
+            int count = power.logAccess();
+            System.out.println(player + " accessed Master Power Switch. Total accesses so far: " + count);
+        }
+    }
+}
+```
 ## OUTPUT:
 
+<img width="1125" height="244" alt="image" src="https://github.com/user-attachments/assets/d669508b-411e-4872-bcfe-65ee12ffc772" />
 
 
 ## RESULT:
+The program ensures a single shared instance, incrementing and displaying the total access count for each player.
