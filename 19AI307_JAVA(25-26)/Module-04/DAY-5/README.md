@@ -6,18 +6,15 @@ Create a program that sends different types of notifications: "email", "sms", an
 
 ## AIM:
 
-To write a Java program that demonstrates a Behavioral Pattern using the Factory Method, allowing different notification types to send messages through a common interface.
+To write a Java program using the Factory Design Pattern to create different types of notification senders such as Email, SMS, and Push notifications and call the notifyUser() method.
 
 ## ALGORITHM :
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	Create an interface Notification with method notifyUser().
-4. Implement concrete classes: EmailNotification, SMSNotification, and PushNotification.
-5. Create a NotificationFactory that returns the appropriate object based on user input.
-6. In main(), get the notification type from the user.
-7. Call the notifyUser() method of the returned object.
-8. If no valid type is provided, display an error.
-9. Stop the program.	
+1. Start the program.
+2. Create a Notification interface with the notifyUser() method.
+3. Create three classes: Email, SMS, and Push that implement the interface.
+4. Create a NotificationFactory class to generate the required notification object based on the input type.
+5. Call the notifyUser() method using the created object.
+6. Display the notification message and stop the program.
 
 ## PROGRAM:
  ```
@@ -31,67 +28,54 @@ RegisterNumber:  212225240076
 ## SOURCE CODE:
 
 ```java
-import java.util.Scanner;
 
 interface Notification {
     void notifyUser();
 }
 
-// ===== Concrete Notifications =====
-class EmailNotification implements Notification {
+class Email implements Notification {
     public void notifyUser() {
-        System.out.println("Sending Email Notification");
+        System.out.println("Email Notification Sent");
     }
 }
 
-class SMSNotification implements Notification {
+class SMS implements Notification {
     public void notifyUser() {
-        System.out.println("Sending SMS Notification");
+        System.out.println("SMS Notification Sent");
     }
 }
 
-class PushNotification implements Notification {
+class Push implements Notification {
     public void notifyUser() {
-        System.out.println("Sending Push Notification");
+        System.out.println("Push Notification Sent");
     }
 }
 
-// ===== Factory =====
 class NotificationFactory {
-    public Notification createNotification(String type) {
-        if (type == null) return null;
-        switch (type.toLowerCase()) {
-            case "email":
-                return new EmailNotification();
-            case "sms":
-                return new SMSNotification();
-            case "push":
-                return new PushNotification();
-            default:
-                return null;
-        }
+    public Notification getNotification(String type) {
+        if (type.equalsIgnoreCase("email"))
+            return new Email();
+        else if (type.equalsIgnoreCase("sms"))
+            return new SMS();
+        else if (type.equalsIgnoreCase("push"))
+            return new Push();
+        else
+            return null;
     }
 }
 
-// ===== Main =====
 public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
         NotificationFactory factory = new NotificationFactory();
 
-        while (true) {
-            String input = sc.nextLine().trim();
-            if (input.equalsIgnoreCase("exit")) break;
+        Notification n1 = factory.getNotification("email");
+        n1.notifyUser();
 
-            Notification n = factory.createNotification(input);
-            if (n != null) {
-                n.notifyUser();
-            } else {
-                System.out.println("Invalid notification type: " + input);
-            }
-        }
+        Notification n2 = factory.getNotification("sms");
+        n2.notifyUser();
 
-        sc.close();
+        Notification n3 = factory.getNotification("push");
+        n3.notifyUser();
     }
 }
 ```
